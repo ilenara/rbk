@@ -25,9 +25,9 @@ app.use('/bootstrap', express.static(path.join(__dirname, 'node_modules/bootstra
 app.use(express.static(path.join(__dirname, 'public')));
 app.use(session({
     secret: process.env.SESSION_SECRET || crypto.randomBytes(32).toString('hex'),
-    cookie: { maxAge: 60 * 1000, httpOnly: true, sameSite: 'lax' },
+    cookie: { maxAge: 30 * 60 * 1000, httpOnly: true, sameSite: 'lax' },
     resave: false,
-    saveUninitialized: true,
+    saveUninitialized: false,
     store: MongoStore.create({ mongoUrl })
 }));
 app.use(function(req, res, next) {
