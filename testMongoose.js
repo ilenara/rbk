@@ -1,14 +1,11 @@
 const mongoose = require('mongoose');
-const schema = new mongoose.Schema({ name: String });
-schema.methods.describe = function() {
-    console.log('Десерт: ' + this.name);
-};
-const Recipe = mongoose.model('Recipe', schema);
+const { Recipe } = require('./models/recipe');
 async function main() {
-    await mongoose.connect('mongodb://127.0.0.1:27017/testRecipeBook');
-    const recipe = new Recipe({ name: 'Тирамису' });
-    await recipe.save();
-    recipe.describe();
+    await mongoose.connect('mongodb://127.0.0.1:27017/testRecipeBookModel');
+    const recipe = new Recipe({ title: 'Тирамису', nick: 'tiramisu' });
+    await recipe.validate();
+    await Recipe.updateOne({ nick: recipe.nick }, { $set: { title: recipe.title } }, { upsert: true });
+    console.log('Модель Recipe проверена');
 }
 main().catch(console.error).finally(function() {
     return mongoose.disconnect();
