@@ -1,0 +1,14 @@
+<% layout('./layout/page.ejs') %>
+<main class="content">
+  <h1><%= title %></h1>
+  <% if (!recipes.length) { %><p>Пока нет рецептов. Выполните посев данных.</p><% } %>
+  <div class="recipes">
+    <% recipes.forEach(function(recipe) { %>
+      <article class="recipe-card">
+        <img class="img-fluid rounded mb-3" src="<%= recipe.avatar %>" alt="<%= recipe.title %>">
+        <h3><a href="/recipes/<%= recipe.nick %>"><%= recipe.title %></a></h3>
+        <p><%= recipe.desc %></p>
+      </article>
+    <% }) %>
+  </div>
+</main>

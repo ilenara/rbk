@@ -3,4 +3,10 @@
   <h1><%= title %></h1>
   <img class="recipe-image" src="<%= picture %>" alt="<%= title %>">
   <p><%= desc %></p>
+  <% if (typeof ingredients !== 'undefined') { %>
+    <h2>Ингредиенты</h2>
+    <p><%= ingredients %></p>
+    <h2>Приготовление</h2>
+    <p><%= instructions %></p>
+  <% } %>
 </main>
