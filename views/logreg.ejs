@@ -1,0 +1,18 @@
+<% layout('./layout/page.ejs') %>
+<main class="content">
+  <div class="recipe-card mx-auto" style="max-width: 460px">
+    <h1 class="h3"><%= title %></h1>
+    <p class="mb-3">Введите имя и пароль. Если аккаунта ещё нет, он будет создан.</p>
+    <form>
+      <div class="mb-3">
+        <label class="form-label" for="username">Имя</label>
+        <input class="form-control" type="text" id="username" required>
+      </div>
+      <div class="mb-3">
+        <label class="form-label" for="password">Пароль</label>
+        <input class="form-control" type="password" id="password" required>
+      </div>
+      <button class="btn btn-dark w-100" type="submit">Войти</button>
+    </form>
+  </div>
+</main>

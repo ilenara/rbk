@@ -6,4 +6,8 @@ router.get('/', function(req, res) {
     res.render('index', { title: 'RecipeBook' });
 });
 
+router.get('/logreg', function(req, res) {
+    res.render('logreg', { title: 'Регистрация и вход' });
+});
+
 module.exports = router;
