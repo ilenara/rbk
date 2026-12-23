@@ -7,6 +7,7 @@ const mongoose = require('mongoose');
 const { mongoUrl } = require('./config/db');
 const indexRouter = require('./routes/index');
 const usersRouter = require('./routes/users');
+const recipesRouter = require('./routes/recipes');
 
 const app = express();
 app.locals.dbReady = mongoose.connect(mongoUrl, { serverSelectionTimeoutMS: 5000 });
@@ -21,6 +22,7 @@ app.use('/bootstrap', express.static(path.join(__dirname, 'node_modules/bootstra
 app.use(express.static(path.join(__dirname, 'public')));
 app.use('/', indexRouter);
 app.use('/users', usersRouter);
+app.use('/recipes', recipesRouter);
 
 app.use(function(req, res, next) {
     next(createError(404));
