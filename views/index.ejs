@@ -1,6 +1,11 @@
 <% layout('./layout/page.ejs') %>
 <header class="hero"><h1>RecipeBook</h1><p>Твоя личная книга лучших десертов</p></header>
 <main class="content">
+  <% if (user) { %>
+    <p class="fs-5">Привет, <%= user.username %>!</p>
+  <% } else { %>
+    <p class="fs-5">Добро пожаловать! <a href="/logreg">Войдите</a>, чтобы открыть рецепты.</p>
+  <% } %>
   <p>Посещений в текущей сессии: <%= counter %></p>
   <h2>Любимые десерты</h2>
   <div class="recipes">
