@@ -1,0 +1,14 @@
+:root { --ink: #3d261f; --paper: #fff8f1; --accent: #9c5133; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: Arial, sans-serif; min-height: 100vh; display: flex; flex-direction: column; }
+.hero { padding: 46px 24px; text-align: center; color: #fff; background: #9c5133; }
+.hero h1 { margin: 0 0 8px; font-size: clamp(2.2rem, 5vw, 3.8rem); }
+.hero p { margin: 0; }
+.content { width: min(1050px, 100%); margin: 0 auto; padding: 32px 20px; flex: 1; }
+.recipes { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 18px; }
+.recipe-card { background: white; border-radius: 14px; padding: 20px; box-shadow: 0 4px 16px #62362214; }
+.recipe-card h3 { color: var(--accent); margin: 0 0 10px; }
+.recipe-card p { margin: 0; line-height: 1.5; }
+.recipe-image { width: min(100%, 580px); border-radius: 14px; display: block; margin: 18px 0; }
+footer { margin-top: auto; text-align: center; padding: 18px; background: #3d261f; color: white; }
+a { color: var(--accent); }
