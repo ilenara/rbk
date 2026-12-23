@@ -1,6 +1,7 @@
 const createError = require('http-errors');
 const express = require('express');
 const path = require('path');
+const MongoStore = require('connect-mongo');
 const session = require('express-session');
 const crypto = require('crypto');
 const cookieParser = require('cookie-parser');
@@ -26,7 +27,8 @@ app.use(session({
     secret: process.env.SESSION_SECRET || crypto.randomBytes(32).toString('hex'),
     cookie: { maxAge: 60 * 1000, httpOnly: true, sameSite: 'lax' },
     resave: false,
-    saveUninitialized: true
+    saveUninitialized: true,
+    store: MongoStore.create({ mongoUrl })
 }));
 app.use('/', indexRouter);
 app.use('/users', usersRouter);
