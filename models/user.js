@@ -15,4 +15,9 @@ userSchema.virtual('password').set(function(password) {
     this.salt = crypto.randomBytes(16).toString('hex');
     this.hashedPassword = this.encryptPassword(password);
 });
+userSchema.methods.checkPassword = function(password) {
+    const actual = Buffer.from(this.encryptPassword(password), 'hex');
+    const expected = Buffer.from(this.hashedPassword, 'hex');
+    return actual.length === expected.length && crypto.timingSafeEqual(actual, expected);
+};
 module.exports.User = mongoose.model('User', userSchema);
