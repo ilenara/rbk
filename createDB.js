@@ -4,11 +4,14 @@ const url = process.env.MONGO_URL || 'mongodb://127.0.0.1:27017/recipebook';
 const client = new MongoClient(url);
 
 async function main() {
-    console.log(data);
     await client.connect();
     const db = client.db();
-    const result = await db.collection('documents').insertMany([{ a: 1 }, { a: 2 }, { a: 3 }]);
-    console.log('Добавлено документов:', result.insertedCount);
+    const collection = db.collection('recipes');
+    await collection.createIndex({ nick: 1 }, { unique: true });
+    for (const recipe of data) {
+        await collection.updateOne({ nick: recipe.nick }, { $set: recipe, $setOnInsert: { created: new Date() } }, { upsert: true });
+    }
+    console.log('Посев завершён. Рецептов:', await collection.countDocuments());
 }
 main().catch(function(error) {
     console.error(error.message);
