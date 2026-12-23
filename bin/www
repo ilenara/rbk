@@ -4,8 +4,13 @@ const http = require('http');
 const port = Number(process.env.PORT || 3000);
 app.set('port', port);
 const server = http.createServer(app);
-server.listen(port, '127.0.0.1', function() {
-    console.log(`RecipeBook: http://localhost:${port}`);
+app.locals.dbReady.then(function() {
+    server.listen(port, '127.0.0.1', function() {
+        console.log(`RecipeBook: http://localhost:${port}`);
+    });
+}).catch(function(error) {
+    console.error('Нет подключения к MongoDB:', error.message);
+    process.exitCode = 1;
 });
 server.on('error', function(error) {
     console.error(error.message);

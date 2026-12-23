@@ -1,6 +1,6 @@
 const { data } = require('./data');
 const { MongoClient } = require('mongodb');
-const url = process.env.MONGO_URL || 'mongodb://127.0.0.1:27017/recipebook';
+const { mongoUrl: url } = require('./config/db');
 const client = new MongoClient(url);
 
 async function main() {
