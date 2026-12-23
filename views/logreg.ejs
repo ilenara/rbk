@@ -3,14 +3,14 @@
   <div class="recipe-card mx-auto" style="max-width: 460px">
     <h1 class="h3"><%= title %></h1>
     <p class="mb-3">Введите имя и пароль. Если аккаунта ещё нет, он будет создан.</p>
-    <form>
+    <form action="/logreg" method="post">
       <div class="mb-3">
         <label class="form-label" for="username">Имя</label>
-        <input class="form-control" type="text" id="username" required>
+        <input class="form-control" type="text" id="username" name="username" required maxlength="40">
       </div>
       <div class="mb-3">
         <label class="form-label" for="password">Пароль</label>
-        <input class="form-control" type="password" id="password" required>
+        <input class="form-control" type="password" id="password" name="password" required minlength="8" maxlength="128">
       </div>
       <button class="btn btn-dark w-100" type="submit">Войти</button>
     </form>
