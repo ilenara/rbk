@@ -35,6 +35,7 @@ app.use(function(req, res, next) {
     res.locals.counter = req.session.counter;
     next();
 });
+app.use(require('./middlewares/createMenu'));
 app.use('/', indexRouter);
 app.use('/users', usersRouter);
 app.use('/recipes', recipesRouter);

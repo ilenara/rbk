@@ -16,9 +16,11 @@
       <ul class="navbar-nav me-auto">
         <li class="nav-item"><a class="nav-link" href="/">Главная</a></li>
         <li class="nav-item"><a class="nav-link" href="/recipes">Все рецепты</a></li>
-        <li class="nav-item"><a class="nav-link" href="/recipes/tiramisu">Тирамису</a></li>
-        <li class="nav-item"><a class="nav-link" href="/recipes/creme-brulee">Крем-брюле</a></li>
-        <li class="nav-item"><a class="nav-link" href="/recipes/panna-cotta">Панна-котта</a></li>
+        <% if (typeof nav !== 'undefined') { %>
+          <% nav.forEach(function(item) { %>
+            <li class="nav-item"><a class="nav-link" href="/recipes/<%= item.nick %>"><%= item.title %></a></li>
+          <% }) %>
+        <% } %>
       </ul>
     </div>
   </div>
